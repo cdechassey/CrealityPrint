@@ -19,6 +19,30 @@ diff -u ../libpng-1.6.35-orig/pngrutil.c ./pngrutil.c
 -
        if (ret == Z_OK)
           png_ptr->zowner = owner;
+
+diff -u ../libpng-1.6.35-orig/pngpriv.h ./pngpriv.h
+--- ../libpng-1.6.35-orig/pngpriv.h
++++ ./pngpriv.h
+@@ -514,15 +514,16 @@
+     */
+ #  include <float.h>
+ 
+-#  if (defined(__MWERKS__) && defined(macintosh)) || defined(applec) || \
+-    defined(THINK_C) || defined(__SC__) || defined(TARGET_OS_MAC)
+-   /* We need to check that <math.h> hasn't already been included earlier
+-    * as it seems it doesn't agree with <fp.h>, yet we should really use
+-    * <fp.h> if possible.
++#  if ((defined(__MWERKS__) && defined(macintosh)) || defined(applec) || \
++    defined(THINK_C) || defined(__SC__)) && !defined(__clang__)
++   /* Classic Mac compilers used <fp.h>. TARGET_OS_MAC is also set on
++    * modern macOS where fp.h no longer exists in the SDK.
+     */
+ #    if !defined(__MATH_H__) && !defined(__MATH_H) && !defined(__cmath__)
+ #      include <fp.h>
+ #    endif
+ #  else
+ #    include <math.h>
+ #  endif
  
 Common subdirectories: ../libpng-1.6.35-orig/powerpc and ./powerpc
 Common subdirectories: ../libpng-1.6.35-orig/projects and ./projects

@@ -24,7 +24,7 @@ int progress_callback(void* ptr, curl_off_t totalToDownload, curl_off_t nowDownl
 
 RemotePrinterManager::RemotePrinterManager():stop_flag(false) 
 {
-//     m_pLanPrinterInterface = new LanPrinterInterface();
+    m_pLanPrinterInterface = new LanPrinterInterface();
 //     m_pOctoPrinterInterface = new OctoPrintInterface();
     m_pKlipperInterface = new KlipperInterface();
     m_pKlipper4408Interface = new Klipper4408Interface();
@@ -86,7 +86,7 @@ RemotePrinterManager::~RemotePrinterManager()
         }
     }
 
-//     delete m_pLanPrinterInterface;
+    delete m_pLanPrinterInterface;
 //     delete m_pOctoPrinterInterface;
     delete m_pKlipperInterface;
     delete m_pKlipper4408Interface;

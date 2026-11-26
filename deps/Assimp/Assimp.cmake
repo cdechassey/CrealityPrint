@@ -10,7 +10,9 @@ orcaslicer_add_cmake_project(Assimp
   PATCH_COMMAND ${patch_command}
   CMAKE_ARGS
         -DASSIMP_WARNINGS_AS_ERRORS=OFF
-#        -DASSIMP_BUILD_ZLIB=OFF
+        -DASSIMP_BUILD_ZLIB=OFF
+        -DASSIMP_INJECT_DEBUG_POSTFIX=OFF
+        -DCMAKE_CXX_FLAGS=-I/Users/cyrildechassey/Downloads/CrealityPrint/deps/build_arm64/assimp-unzip-compat
 		
 )
 

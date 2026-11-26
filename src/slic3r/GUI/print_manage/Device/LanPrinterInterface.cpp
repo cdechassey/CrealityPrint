@@ -90,6 +90,8 @@ std::future<void> LanPrinterInterface::sendFileToDevice(const std::string&      
         const std::string url = "ftp://" + strIp + "/mmcblk0p1/creality/gztemp/" + sFileName;
         curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
         curl_easy_setopt(curl, CURLOPT_UPLOAD, 1L);
+        curl_easy_setopt(curl, CURLOPT_USERPWD, "anonymous:anonymous");
+        curl_easy_setopt(curl, CURLOPT_USE_SSL, CURLUSESSL_NONE);
         curl_easy_setopt(curl, CURLOPT_READDATA, fd);
         curl_easy_setopt(curl, CURLOPT_INFILESIZE_LARGE, fileSize);
 
